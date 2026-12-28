@@ -14,9 +14,9 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/du_X00P.mk
+    $(LOCAL_DIR)/nad_X00P.mk
 
 COMMON_LUNCH_CHOICES := \
-    du_X00P-user \
-    du_X00P-userdebug \
-    du_X00P-eng
+    nad_X00P-user \
+    nad_X00P-userdebug \
+    nad_X00P-eng
