@@ -1,6 +1,79 @@
-# Device Configuration For Asus Zenfone Max M1
+# Nusantara 10 device tree for the ASUS ZenFone Max M1 (X00P / X00PD)
 
-## Spec Sheet
+The device tree for an **unofficial** Nusantara Project Android 10 build with a Linux 4.9 kernel.
+It is based on the CorvusROM tree and keeps its full history.
+
+> [!WARNING]
+> This ROM has only been tested on one X00PD. Back up your data first, and use it at your own risk.
+
+## Status
+
+| Feature | Status |
+|---|---|
+| Boot, encryption, display, touch | Working |
+| Wi-Fi, Bluetooth, 4G data, phone calls | Working |
+| Sound, front and rear camera | Working |
+| Fingerprint, micro SD, USB | Working |
+| Suspend | Working |
+| KernelSU-Next root and boot scripts | Working |
+| GPS | Partly tested |
+| SELinux | Permissive |
+
+GPS receives satellite signals, but a position fix is not verified yet. The hardware video decoder handles up to
+1080p at 30 fps. The build is signed with the public test keys, so do not share it as a release.
+
+## What is needed
+
+| Path in the source | Content |
+|---|---|
+| `device/asus/X00P` | This repository |
+| `vendor/asus/X00P` | Vendor blobs, based on [CorvusRom-Devices/vendor_asus_X00P](https://github.com/CorvusRom-Devices/vendor_asus_X00P) |
+| `kernel/asus/X00P` | Branch `x00pd-4.9-ksu` of the X00PD 4.9 kernel |
+| `prebuilts/clang/host/linux-x86/clang-r416183b` | AOSP Clang r416183b |
+
+## Building
+
+1. Get the source with branch `10` of the [Nusantara manifest](https://github.com/NusantaraProject-ROM/android_manifest)
+   and add the folders above.
+2. Apply the patches from the top of the source, once:
+
+   ```sh
+   for p in "$PWD"/device/asus/X00P/patches/*/*.patch; do
+     git -C "$(basename "$(dirname "$p")" | tr _ /)" apply "$p"
+   done
+   ```
+
+3. Build:
+
+   ```sh
+   export LC_ALL=C MKE2FS_CONFIG="$PWD/system/extras/ext4_utils/mke2fs.conf"
+   source build/envsetup.sh
+   lunch nad_X00P-userdebug
+   m nad
+   ```
+
+`MKE2FS_CONFIG` is needed on newer Linux systems, whose `/etc/mke2fs.conf` has options the Android 10 tools do not know.
+The kernel build also needs `bc`.
+
+## Patches
+
+| Repository | Fix |
+|---|---|
+| `art` | The app compiler crashed on Dialer, Telegram, Instagram and others |
+| `frameworks/base` | System UI crashed on the first boot after a data format |
+| `packages/apps/Gallery2` | Gallery crashed when a photo without a MIME type was tapped |
+| `packages/apps/Launcher3` | The launcher crashed when leaving the home screen settings |
+
+## Credits
+
+- [Nusantara Project](https://github.com/NusantaraProject-ROM) for the ROM
+- [CorvusRom-Devices](https://github.com/CorvusRom-Devices/device_asus_X00P) for the device tree and vendor blobs, and everyone in the commit history who worked on them
+- [danascape](https://github.com/danascape) for the StormBreaker X00P 4.9 kernel tree
+- [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) for the root support
+- The LineageOS and Android Open Source Project communities, ASUS and Qualcomm
+- [Claude](https://claude.com/claude-code) by Anthropic for help with debugging, development and documentation
+
+## Specifications
 
 | Feature                 | Specification                     |
 | :---------------------- | :-------------------------------- |
@@ -17,8 +90,3 @@
 | Rear Camera             | 13 MP, LED flash                  |
 | Front Camera            | 8 MP , LED flash                              |
 | Release Date            | October 2018                         |
-
-## Device Picture
-
-![Zenfone Max M1](https://www.asus.com/media/IN/products/Av2HDWl1WLs1j7bm/P_setting_xxx_0_90_end_300.png "Zenfone Max M1")
-
