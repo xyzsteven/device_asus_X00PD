@@ -1,0 +1,2 @@
+hal_client_domain(mm-qcamerad, hal_perf)
+set_prop(mm-qcamerad, camera_prop)

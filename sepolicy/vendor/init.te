@@ -1,2 +1,6 @@
 allow init fingerprintd:binder { transfer call };
 allow init sysfs_devices_system_cpu:dir r_dir_perms;
+# Library search paths of the media codec APEX
+allow init system_file:file mounton;
+allow init proc_last_kmsg:file setattr;
+allow init firmware_file:filesystem getattr;

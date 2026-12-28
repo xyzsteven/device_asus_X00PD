@@ -1,0 +1,15 @@
+typeattribute hal_fingerprint_default binder_in_vendor_violators, data_between_core_and_vendor_violators;
+allow hal_fingerprint_default { fingerprint_device tee_device uhid_device }:chr_file rw_file_perms;
+r_dir_file(hal_fingerprint_default, firmware_file)
+allow hal_fingerprint_default input_device:dir r_dir_perms;
+allow hal_fingerprint_default input_device:chr_file r_file_perms;
+allow hal_fingerprint_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+vndbinder_use(hal_fingerprint_default)
+get_prop(hal_fingerprint_default, serialno_prop)
+# persist.sys.fp.*
+set_prop(hal_fingerprint_default, system_prop)
+# The HAL creates /data/system/users/<user>/fpdata itself
+type_transition hal_fingerprint_default system_data_file:dir fingerprintd_data_file "fpdata";
+allow hal_fingerprint_default system_data_file:dir rw_dir_perms;
+allow hal_fingerprint_default fingerprintd_data_file:dir create_dir_perms;
+allow hal_fingerprint_default fingerprintd_data_file:file create_file_perms;

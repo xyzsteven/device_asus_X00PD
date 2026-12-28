@@ -1,0 +1,2 @@
+# vold links against the hardware encryption library and loads the keystore library
+allow vold same_process_hal_file:file { execute read open getattr map };
