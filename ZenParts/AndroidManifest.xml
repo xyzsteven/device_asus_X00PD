@@ -31,12 +31,12 @@
     <uses-sdk android:minSdkVersion="27" />
 
     <application
+        android:defaultToDeviceProtectedStorage="true"
         android:label="@string/advanced_settings"
         android:supportsRtl="true"
         android:theme="@style/CustomOptionsTheme">
         <receiver
             android:name=".BootReceiver"
-            android:defaultToDeviceProtectedStorage="true"
             android:directBootAware="true"
             android:enabled="true"
             android:exported="false">
