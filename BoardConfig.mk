@@ -223,3 +223,6 @@ QC_WIFI_HIDL_FEATURE_DUAL_AP := true
 
 # Inherit the common proprietary files
 -include vendor/asus/X00P/BoardConfigVendor.mk
+
+# TWRP install messages
+TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
