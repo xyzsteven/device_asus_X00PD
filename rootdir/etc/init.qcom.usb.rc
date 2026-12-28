@@ -119,7 +119,7 @@ on property:persist.vendor.usb.config=*
 on boot && property:ro.boot.usbconfigfs=true
         setprop sys.usb.configfs 1
 
-on property:vendor.usb.configfs=1 && property:sys.usb.configfs=0
+on property:vendor.usb.configfs=1
         setprop sys.usb.configfs 1
 
 # Following are the parameters required for usb functionality. They provide configurable options like
