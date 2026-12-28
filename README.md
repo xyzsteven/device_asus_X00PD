@@ -10,7 +10,7 @@ It is based on the CorvusROM tree and keeps its full history.
 
 | Feature | Status |
 |---|---|
-| Boot, encryption, display, touch | Working |
+| Boot, display, touch | Working |
 | Wi-Fi, Bluetooth, 4G data, phone calls | Working |
 | Sound, front and rear camera | Working |
 | Fingerprint, micro SD, USB | Working |
@@ -20,7 +20,8 @@ It is based on the CorvusROM tree and keeps its full history.
 | SELinux | Permissive |
 
 GPS receives satellite signals, but a position fix is not verified yet. The hardware video decoder handles up to
-1080p at 30 fps. The build is signed with the public test keys, so do not share it as a release.
+1080p at 30 fps. Encryption is optional and off after a data format.
+The build is signed with the public test keys, so do not share it as a release.
 
 ## What is needed
 
