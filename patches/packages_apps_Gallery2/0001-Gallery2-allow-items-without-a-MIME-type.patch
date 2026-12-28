@@ -1,0 +1,17 @@
+Gallery2: allow items without a MIME type
+
+Tapping a photo whose MIME type is unknown crashed the app.
+
+diff --git a/src/com/android/gallery3d/app/PhotoPage.java b/src/com/android/gallery3d/app/PhotoPage.java
+index d3f3e12..1acd453 100755
+--- a/src/com/android/gallery3d/app/PhotoPage.java
++++ b/src/com/android/gallery3d/app/PhotoPage.java
+@@ -1178,7 +1178,7 @@ public abstract class PhotoPage extends ActivityState implements
+             // item is not ready or it is camera preview, ignore
+             return;
+         }
+-        if (item.getMimeType().equals(MediaItem.MIME_TYPE_GIF)) {
++        if (MediaItem.MIME_TYPE_GIF.equals(item.getMimeType())) {
+             viewAnimateGif((Activity) mActivity, item.getContentUri());
+             return;
+         }

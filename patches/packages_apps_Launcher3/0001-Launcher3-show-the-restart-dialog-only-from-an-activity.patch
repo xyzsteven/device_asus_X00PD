@@ -1,0 +1,29 @@
+Launcher3: show the restart dialog only from an activity
+
+Leaving the home screen settings restarts the launcher with the application
+context. A dialog cannot be shown from it, so the launcher crashed.
+
+diff --git a/src/com/android/launcher3/Utilities.java b/src/com/android/launcher3/Utilities.java
+index e9bd4ef..8876a74 100644
+--- a/src/com/android/launcher3/Utilities.java
++++ b/src/com/android/launcher3/Utilities.java
+@@ -24,6 +24,7 @@ import android.annotation.TargetApi;
+ import android.app.ActivityManager;
+ import android.app.KeyguardManager;
+ import android.app.Person;
++import android.app.Activity;
+ import android.app.ProgressDialog;
+ import android.app.WallpaperManager;
+ import android.content.BroadcastReceiver;
+@@ -799,7 +800,10 @@ public final class Utilities {
+     }
+ 
+     public static void restart(final Context context) {
+-        ProgressDialog.show(context, null, context.getString(R.string.state_loading), true, false);
++        // Only an activity can show a dialog, LauncherAppState passes the application
++        if (context instanceof Activity) {
++            ProgressDialog.show(context, null, context.getString(R.string.state_loading), true, false);
++        }
+         MODEL_EXECUTOR.execute(() -> {
+             try {
+                 Thread.sleep(WAIT_BEFORE_RESTART);
