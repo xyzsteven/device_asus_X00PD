@@ -1,2 +1,4 @@
 hal_client_domain(mm-qcamerad, hal_perf)
 set_prop(mm-qcamerad, camera_prop)
+# QMI goes over QRTR since Linux 4.19
+allow mm-qcamerad self:qipcrtr_socket create_socket_perms_no_ioctl;

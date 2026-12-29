@@ -393,6 +393,12 @@ service irsc_util /vendor/bin/irsc_util "/vendor/etc/sec_config"
     user root
     oneshot
 
+# Name server for QMI on Linux 4.19; it exits at once on 4.9, which has no QRTR
+service vendor.qrtr-ns /vendor/bin/qrtr-ns -f
+    class core
+    user root
+    oneshot
+
 service vendor.rmt_storage /vendor/bin/rmt_storage
     class core
     user root
