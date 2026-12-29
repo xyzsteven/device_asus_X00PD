@@ -21,7 +21,8 @@ It is based on the CorvusROM tree and keeps its full history.
 
 GPS receives satellite signals, but a position fix is not verified yet. The hardware video decoder handles up to
 1080p at 30 fps. Encryption is optional and off after a data format.
-The build is signed with the public test keys, so do not share it as a release.
+Builds are signed with the private keys in `vendor/asus/X00P-keys`. Without that folder the public test keys are used;
+do not share such a build as a release.
 
 ## What is needed
 

@@ -42,6 +42,11 @@ BOARD_VENDOR := asus
 
 PRODUCT_GMS_CLIENTID_BASE := android-asus
 
+# Sign with our own keys. Without the private key folder the build falls back to the public test keys.
+ifneq ($(wildcard vendor/asus/X00P-keys/releasekey.x509.pem),)
+PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/asus/X00P-keys/releasekey
+endif
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
     PRIVATE_BUILD_DESC="WW_X00PD-user 8.0.0 OPR1.170623.032 15.00.1801.31 release-keys"
 
