@@ -89,6 +89,20 @@ case "$baseband" in
         stop ril-daemon
         stop vendor.ril-daemon
 
+        # Linux 4.19: netmgrd gives up when the modem has not created rmnet0 yet,
+        # and qcrild then hangs on it.
+        case "$(uname -r)" in
+            4.19*)
+                n=0
+                while [ ! -e /sys/class/net/rmnet0 ] && [ $n -lt 30 ]; do
+                    sleep 1
+                    n=$((n+1))
+                done
+                stop vendor.netmgrd
+                start vendor.netmgrd
+                ;;
+        esac
+
         start vendor.qcrild
     else
         start ril-daemon
