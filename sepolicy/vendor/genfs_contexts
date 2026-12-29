@@ -6,4 +6,3 @@ genfscon proc /last_kmsg u:object_r:proc_last_kmsg:s0
 # Linux 4.19 paths
 genfscon sysfs /devices/platform/soc/4080000.qcom,mss/subsys0/name u:object_r:sysfs_ssr:s0
 genfscon sysfs /devices/platform/soc/1de0000.qcom,venus/subsys3/name u:object_r:sysfs_ssr:s0
-genfscon sysfs /devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-03/200f000.qcom,spmi:qcom,pmi8940@3:qcom,haptic@c000/leds/vibrator u:object_r:sysfs_vibrator:s0
