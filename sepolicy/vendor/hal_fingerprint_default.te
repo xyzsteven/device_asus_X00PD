@@ -13,3 +13,4 @@ type_transition hal_fingerprint_default system_data_file:dir fingerprintd_data_f
 allow hal_fingerprint_default system_data_file:dir rw_dir_perms;
 allow hal_fingerprint_default fingerprintd_data_file:dir create_dir_perms;
 allow hal_fingerprint_default fingerprintd_data_file:file create_file_perms;
+add_service(hal_fingerprint_default, fingerprint_vndservice)
