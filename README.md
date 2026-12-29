@@ -17,7 +17,7 @@ It is based on the CorvusROM tree and keeps its full history.
 | Suspend | Working |
 | KernelSU-Next root and boot scripts | Working |
 | GPS | Partly tested |
-| SELinux | Permissive |
+| SELinux | Enforcing |
 
 GPS receives satellite signals, but a position fix is not verified yet. The hardware video decoder handles up to
 1080p at 30 fps. Encryption is optional and off after a data format.
