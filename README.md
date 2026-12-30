@@ -1,6 +1,7 @@
 # Nusantara 10 device tree for the ASUS ZenFone Max M1 (X00P / X00PD)
 
-The device tree for an **unofficial** Nusantara Project Android 10 build with a Linux 4.9 kernel.
+The device tree for an **unofficial** Nusantara Project Android 10 build with a Linux 4.19 kernel.
+The build with Linux 4.9 is on branch `nad-10`.
 It is based on the CorvusROM tree and keeps its full history.
 
 > [!WARNING]
@@ -14,7 +15,7 @@ It is based on the CorvusROM tree and keeps its full history.
 | Wi-Fi, Bluetooth, 4G data, phone calls | Working |
 | Sound, front and rear camera | Working |
 | Fingerprint, micro SD, USB | Working |
-| Suspend | Working |
+| Suspend, calls over Bluetooth, wired headset, Wi-Fi hotspot | Not tested on 4.19 |
 | KernelSU-Next root and boot scripts | Working |
 | GPS | Partly tested |
 | SELinux | Enforcing |
@@ -30,13 +31,14 @@ do not share such a build as a release.
 |---|---|
 | `device/asus/X00P` | This repository |
 | `vendor/asus/X00P` | Vendor blobs, based on [CorvusRom-Devices/vendor_asus_X00P](https://github.com/CorvusRom-Devices/vendor_asus_X00P) |
-| `kernel/asus/X00P` | Branch `x00pd-4.9-ksu` of the X00PD 4.9 kernel |
+| `kernel/asus/X00P` | Branch `x00pd-4.9-ksu` of the X00PD 4.9 kernel. The ROM is still compiled against its headers |
+| `kernel/asus/X00P-4.19/Image.gz-dtb` | The kernel of the boot image, built from [kernel_asus_X00PD-4.19](https://github.com/xyzsteven/kernel_asus_X00PD-4.19) |
 | `prebuilts/clang/host/linux-x86/clang-r416183b` | AOSP Clang r416183b |
 
 ## Building
 
 1. Get the source with branch `10` of the [Nusantara manifest](https://github.com/NusantaraProject-ROM/android_manifest)
-   and add the folders above.
+   and add the folders above. Build the 4.19 kernel first and copy its image to the path in the table.
 2. Apply the patches from the top of the source, once:
 
    ```sh
@@ -65,12 +67,14 @@ The kernel build also needs `bc`.
 | `frameworks/base` | System UI crashed on the first boot after a data format |
 | `packages/apps/Gallery2` | Gallery crashed when a photo without a MIME type was tapped |
 | `packages/apps/Launcher3` | The launcher crashed when leaving the home screen settings |
+| `vendor/nusantara` | Lets the boot image use the separately built 4.19 kernel |
 
 ## Credits
 
 - [Nusantara Project](https://github.com/NusantaraProject-ROM) for the ROM
 - [CorvusRom-Devices](https://github.com/CorvusRom-Devices/device_asus_X00P) for the device tree and vendor blobs, and everyone in the commit history who worked on them
-- [danascape](https://github.com/danascape) for the StormBreaker X00P 4.9 kernel tree
+- [danascape](https://github.com/danascape) for the StormBreaker X00P 4.9 and 4.19 kernel trees
+- [Mi-Thorium](https://github.com/Mi-Thorium) for the MSM8937 4.19 kernel and drivers
 - [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) for the root support
 - The LineageOS and Android Open Source Project communities, ASUS and Qualcomm
 - [Claude](https://claude.com/claude-code) by Anthropic for help with debugging, development and documentation
