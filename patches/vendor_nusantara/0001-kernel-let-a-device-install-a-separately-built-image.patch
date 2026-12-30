@@ -1,0 +1,18 @@
+kernel: let a device install a separately built kernel image
+
+TARGET_KERNEL_IMAGE replaces only the kernel in the boot image. The kernel
+source is still used for the headers of the HALs.
+
+diff --git a/build/tasks/kernel.mk b/build/tasks/kernel.mk
+index 6a6d9ff..5edde03 100644
+--- a/build/tasks/kernel.mk
++++ b/build/tasks/kernel.mk
+@@ -160,7 +160,7 @@ else
+         $(error "NO KERNEL CONFIG")
+     else
+         FULL_KERNEL_BUILD := true
+-        KERNEL_BIN := $(TARGET_PREBUILT_INT_KERNEL)
++        KERNEL_BIN := $(or $(TARGET_KERNEL_IMAGE),$(TARGET_PREBUILT_INT_KERNEL))
+     endif
+ endif
+ 

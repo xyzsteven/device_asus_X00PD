@@ -134,7 +134,7 @@ HWUI_COMPILE_FOR_PERF := true
 
 # Kernel
 BOARD_KERNEL_BASE := 0x80000000
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 androidboot.bootdevice=7824900.sdhci earlycon=msm_hsl_uart,0x78B0000
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 androidboot.bootdevice=7824900.sdhci
 BOARD_KERNEL_CMDLINE += loop.max_part=7
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_PAGESIZE := 2048
@@ -145,6 +145,9 @@ TARGET_KERNEL_SOURCE := kernel/asus/X00P
 TARGET_KERNEL_CLANG_COMPILE := true
 TARGET_KERNEL_CLANG_VERSION := r416183b
 TARGET_KERNEL_VERSION := 4.9
+# The boot image gets the separately built 4.19 kernel. The HALs keep building against
+# the 4.9 headers above, because the 4.19 kernel provides those old interfaces.
+TARGET_KERNEL_IMAGE := kernel/asus/X00P-4.19/Image.gz-dtb
 
 # Malloc
 MALLOC_SVELTE := true
