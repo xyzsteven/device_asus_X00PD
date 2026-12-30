@@ -1,10 +1,11 @@
 kernel: let a device install a separately built kernel image
 
 TARGET_KERNEL_IMAGE replaces only the kernel in the boot image. The kernel
-source is still used for the headers of the HALs.
+source is still used for the headers of the HALs, its modules are not
+installed.
 
 diff --git a/build/tasks/kernel.mk b/build/tasks/kernel.mk
-index 6a6d9ff..5edde03 100644
+index 6a6d9ff..7602715 100644
 --- a/build/tasks/kernel.mk
 +++ b/build/tasks/kernel.mk
 @@ -160,7 +160,7 @@ else
@@ -16,3 +17,12 @@ index 6a6d9ff..5edde03 100644
      endif
  endif
  
+@@ -342,7 +342,7 @@ $(TARGET_PREBUILT_INT_KERNEL): $(KERNEL_CONFIG) $(DEPMOD) $(DTC)
+ 			echo "Building DTBs"; \
+ 			$(call make-kernel-target,dtbs); \
+ 		fi
+-	$(hide) if grep -q '=m' $(KERNEL_CONFIG); then \
++	$(hide) if [ -z "$(TARGET_KERNEL_IMAGE)" ] && grep -q '=m' $(KERNEL_CONFIG); then \
+ 			echo "Building Kernel Modules"; \
+ 			$(call make-kernel-target,modules) || exit "$$?"; \
+ 			echo "Installing Kernel Modules"; \
