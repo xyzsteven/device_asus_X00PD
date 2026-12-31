@@ -15,7 +15,8 @@ It is based on the CorvusROM tree and keeps its full history.
 | Wi-Fi, Bluetooth, 4G data, phone calls | Working |
 | Sound, front and rear camera | Working |
 | Fingerprint, micro SD, USB | Working |
-| Suspend, calls over Bluetooth, wired headset, Wi-Fi hotspot | Not tested on 4.19 |
+| Suspend | Working |
+| Calls over Bluetooth, wired headset, Wi-Fi hotspot | Not tested on 4.19 |
 | KernelSU-Next root and boot scripts | Working |
 | GPS | Partly tested |
 | SELinux | Enforcing |
